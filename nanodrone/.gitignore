@@ -1,0 +1,9 @@
+__pycache__/
+*.py[cod]
+artifacts/*
+!artifacts/.gitkeep
+videos/
+figures/
+*.npy
+*.mp4
+!env/
