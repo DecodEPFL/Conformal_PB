@@ -1,0 +1,445 @@
+{
+  "train_config": {
+    "objective": "constrained_cvar",
+    "save_path": "artifacts/trained_models/risk_aware_seed5.eqx",
+    "xml_path": "assets/mjcf/nanodrones3_3d.xml",
+    "system_config_path": "assets/config/nanodrones3_3d.json",
+    "seed": 5,
+    "n_train": 1024,
+    "n_valid": 512,
+    "epochs": 400,
+    "validation_period": 5,
+    "batch_size": 32,
+    "learning_rate": 0.001,
+    "grad_clip_norm": 1.0,
+    "cvar_alpha": 0.08,
+    "safety_threshold": 0.0,
+    "dual_init": 1.0,
+    "learning_rate_dual": 1.0,
+    "dual_update_period": 5,
+    "learning_curve_path": "artifacts/training/risk_aware_seed5.curve.jsonl"
+  },
+  "system_config": {
+    "name": "nanodrones3_3d",
+    "feasible_initial_states": true,
+    "description": "Three Menagerie Bitcraze Crazyflie 2 quadrotors. Safety is checked on the drone body, a bounding cylinder (radius 6.0 cm, half-height 1.9 cm, along the body axis), with 1.2 cm clearance to the rendered hazards and ground barriers and between drones, and on the drone centre, which must stay inside the workspace bounds shrunk by workspace_margin (7.5 cm horizontally, so that the body and its clearance stay inside at any tilt, and 5.1 cm vertically).",
+    "n_agents": 3,
+    "qpos_dim_per_entity": 7,
+    "qvel_dim_per_entity": 6,
+    "controls_per_entity": 4,
+    "position_indices": [
+      0,
+      1,
+      2
+    ],
+    "quaternion_indices_per_entity": [
+      [
+        3,
+        4,
+        5,
+        6
+      ]
+    ],
+    "state_labels_per_entity": [
+      "x",
+      "y",
+      "z",
+      "qw",
+      "qx",
+      "qy",
+      "qz",
+      "vx",
+      "vy",
+      "vz",
+      "wx",
+      "wy",
+      "wz"
+    ],
+    "control_labels_per_entity": [
+      "collective_thrust",
+      "roll_cmd",
+      "pitch_cmd",
+      "yaw_rate_cmd"
+    ],
+    "policy_control_low": [
+      0.0,
+      -0.45,
+      -0.45,
+      -1.2,
+      0.0,
+      -0.45,
+      -0.45,
+      -1.2,
+      0.0,
+      -0.45,
+      -0.45,
+      -1.2
+    ],
+    "policy_control_high": [
+      0.35,
+      0.45,
+      0.45,
+      1.2,
+      0.35,
+      0.45,
+      0.45,
+      1.2,
+      0.35,
+      0.45,
+      0.45,
+      1.2
+    ],
+    "control_interface": {
+      "type": "quadrotor_attitude_mixer",
+      "params": {
+        "arm_length": 0.0325,
+        "yaw_reaction_coeff": 5.7e-05,
+        "roll_kp": 0.0004,
+        "roll_kd": 0.00016,
+        "pitch_kp": 0.0004,
+        "pitch_kd": 0.00016,
+        "yaw_rate_kp": 5e-05,
+        "rotor_min": 0.0,
+        "rotor_max": 0.0875,
+        "quaternion_indices": [
+          3,
+          4,
+          5,
+          6
+        ],
+        "omega_indices": [
+          10,
+          11,
+          12
+        ],
+        "pre_stab_kp_xy": 0.08,
+        "pre_stab_kd_xy": 0.16,
+        "pre_stab_kp_z": 0.18,
+        "pre_stab_kd_z": 0.07,
+        "pre_stab_max_tilt": 0.1,
+        "pre_stab_max_thrust_delta": 0.055,
+        "pre_stab_kp_yaw": 0.7,
+        "pre_stab_max_yaw_rate": 1.0
+      }
+    },
+    "x0": [
+      -0.33,
+      -0.3375,
+      0.125,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.3625,
+      0.137,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.33,
+      -0.3375,
+      0.128,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "xbar": [
+      0.3225,
+      0.3325,
+      0.33,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.3625,
+      0.2325,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      -0.3225,
+      0.3325,
+      0.3675,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "q_diag_per_entity": [
+      222.22,
+      240.0,
+      311.11,
+      0.0,
+      2.2,
+      2.2,
+      1.1,
+      45.0,
+      45.0,
+      70.0,
+      1.25,
+      1.25,
+      0.85
+    ],
+    "init_noise_mask_per_entity": [
+      0.042,
+      0.036,
+      0.018,
+      0.0,
+      0.035,
+      0.035,
+      0.035,
+      0.006,
+      0.006,
+      0.0045,
+      0.03,
+      0.03,
+      0.035
+    ],
+    "t_end": 320,
+    "n_xi": 24,
+    "l": 24,
+    "std_ini": 0.5,
+    "workspace_margin": [
+      0.075,
+      0.075,
+      0.051
+    ],
+    "bounds": [
+      -0.4815,
+      0.4815,
+      -0.4815,
+      0.4815,
+      0.045,
+      0.5475
+    ],
+    "obstacles": [
+      {
+        "center": [
+          -0.165,
+          0.1425,
+          0.3225
+        ],
+        "radii": [
+          0.084,
+          0.069,
+          0.057
+        ]
+      },
+      {
+        "center": [
+          0.165,
+          0.1425,
+          0.3825
+        ],
+        "radii": [
+          0.084,
+          0.069,
+          0.057
+        ]
+      }
+    ],
+    "box_obstacles": [
+      {
+        "center": [
+          -0.1875,
+          -0.1125,
+          0.075
+        ],
+        "half_extents": [
+          0.0675,
+          0.0825,
+          0.075
+        ]
+      },
+      {
+        "center": [
+          0.0,
+          -0.0825,
+          0.102
+        ],
+        "half_extents": [
+          0.0825,
+          0.063,
+          0.102
+        ]
+      },
+      {
+        "center": [
+          0.1875,
+          -0.1125,
+          0.075
+        ],
+        "half_extents": [
+          0.0675,
+          0.0825,
+          0.075
+        ]
+      }
+    ],
+    "pre_stab_mode": "quadrotor_position",
+    "output_amplification": 0.02,
+    "psi_u_inner_output_gain": 12.0,
+    "std_ini_param": 0.003,
+    "use_sp": true,
+    "qvel_disturbance": {
+      "std": 0.006,
+      "mask_per_entity": [
+        1.0,
+        1.0,
+        0.5,
+        0.0,
+        0.0,
+        0.0
+      ]
+    },
+    "control_center": [
+      0.26487,
+      0.0,
+      0.0,
+      0.0,
+      0.26487,
+      0.0,
+      0.0,
+      0.0,
+      0.26487,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "task": {
+      "controller_inputs": [
+        {
+          "type": "imc_residual",
+          "scale": 35.0,
+          "clip": 1.4
+        }
+      ],
+      "cost_terms": [
+        {
+          "type": "state_l2",
+          "weight": 1.0,
+          "where": "running",
+          "params": {
+            "target": "xbar",
+            "use_Q": true
+          }
+        },
+        {
+          "type": "state_l2",
+          "weight": 8.0,
+          "where": "terminal",
+          "params": {
+            "target": "xbar",
+            "use_Q": true
+          }
+        },
+        {
+          "type": "control_l2",
+          "weight": 5e-05,
+          "where": "running",
+          "params": {}
+        }
+      ]
+    },
+    "body": {
+      "radius": 0.06,
+      "half_height": 0.019,
+      "clearance": 0.012
+    }
+  },
+  "constrained": {
+    "metric": "body_cylinder_support_distance_v1",
+    "xml_sha256": "1e7a09df5dbfd417cfffdb375a689eb613ba5842ec1f26f10307fb009f6e3ccd",
+    "performance_scale": 117.1464614868164,
+    "safety_threshold": 0.0,
+    "alpha": 0.08,
+    "lambda_value": 3.904799222946167,
+    "initial_safety_bounds": {
+      "design": -0.024563312530517578,
+      "validation": -0.027276793494820595
+    },
+    "sampling": "conditioned_on_initial_safety",
+    "validation": {
+      "mean_performance": 75.71199035644531,
+      "performance_cvar": 83.39984130859375,
+      "safety_cvar": 0.0687803328037262,
+      "violation_rate": 0.0625,
+      "worst_signed_violation": 0.5640518069267273,
+      "pair_violation_rate": 0.02734375,
+      "workspace_violation_rate": 0.029296875,
+      "box_violation_rate": 0.001953125,
+      "ellipsoid_violation_rate": 0.01171875
+    },
+    "selected_epoch": 369,
+    "status": "no_feasible_checkpoint",
+    "attempted_updates": 370,
+    "successful_updates": 370,
+    "dual_updates": 74
+  },
+  "selection": {
+    "rule": "budget",
+    "alpha": 0.12,
+    "delta_l": 0.025,
+    "m": 1200,
+    "eta": 0.05,
+    "selected_update": 370,
+    "p_lb_val": 0.9129112275405071,
+    "forecast_budget_m": 1121,
+    "n_candidates": 81,
+    "n_meeting_budget": 52,
+    "validation": {
+      "update": 370,
+      "lambda_value": 3.904799222946167,
+      "mean_performance": 75.71199035644531,
+      "performance_cvar": 83.39984130859375,
+      "safety_cvar": 0.0687803328037262,
+      "violation_rate": 0.0625,
+      "worst_signed_violation": 0.5640518069267273,
+      "pair_violation_rate": 0.02734375,
+      "workspace_violation_rate": 0.029296875,
+      "box_violation_rate": 0.001953125,
+      "ellipsoid_violation_rate": 0.01171875,
+      "p_lb_val": 0.9129112275405071,
+      "budget_m": 1121
+    }
+  }
+}

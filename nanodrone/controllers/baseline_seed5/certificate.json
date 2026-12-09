@@ -1,0 +1,24 @@
+{
+  "alpha": 0.12,
+  "delta_l": 0.025,
+  "delta_u": 0.025,
+  "safety_threshold": 0.0,
+  "m": 1200,
+  "n_safe": 882,
+  "p_hat": 0.735,
+  "k_star": 1079,
+  "p_lb": 0.7090568289950655,
+  "p_ub": 0.7597860938389396,
+  "verdict": "ruled_out",
+  "dkwm": {
+    "delta": 0.05,
+    "p_lb": 0.6957949862150157,
+    "p_ub": 0.7742050137849843,
+    "verdict": "ruled_out"
+  },
+  "checkpoint": "controllers/baseline_seed5/model.eqx",
+  "checkpoint_sha256": "3edc1ad10106ba145a1bb1c106e4dfab52ce1c56dfb066ca97a35f3f730ea303",
+  "metric": "body_cylinder_support_distance_v1",
+  "sampling": "conditioned_on_initial_safety",
+  "calibration_seed": 3106
+}

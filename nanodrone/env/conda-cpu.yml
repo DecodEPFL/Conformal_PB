@@ -1,0 +1,19 @@
+# CPU environment: reproduction from the results, evaluation, certification and videos. Training needs the
+# GPU environment (conda-gpu.yml).
+name: jaxmjx
+channels:
+  - conda-forge
+dependencies:
+  - python=3.12
+  - pip
+  - pip:
+      - equinox==0.13.7
+      - imageio==2.37.0
+      - imageio-ffmpeg==0.6.0
+      - jax==0.10.0
+      - matplotlib==3.10.8
+      - mujoco==3.7.0
+      - mujoco-mjx==3.7.0
+      - numpy==2.4.4
+      - optax==0.2.8
+      - scipy==1.18.0
